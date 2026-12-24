@@ -35,6 +35,11 @@ def test_votable_roundtrip_preserves_everything(result, tmp_path):
     assert infos["skyquery_query_id"] == result.provenance.query_id
     assert "QUERY_STATUS" not in infos  # we never fabricate a service status
     assert vot.resources[0].type == "results"
+    # coordinate system and epoch travel with the file (COOSYS referenced by ra/dec)
+    cs = vot.resources[0].coordinate_systems[0]
+    assert (cs.system, cs.epoch) == ("ICRS", "J2016.0")
+    refs = {f.name: f.ref for f in vot.resources[0].tables[0].fields}
+    assert refs["ra"] == refs["dec"] == cs.ID
 
 
 def test_fits_roundtrip_keeps_units_and_nulls(result, tmp_path):

@@ -27,7 +27,7 @@ from typing import Any
 
 import numpy as np
 from astropy.io.votable import from_table
-from astropy.io.votable.tree import Info
+from astropy.io.votable.tree import CooSys, Info
 from astropy.table import Table
 
 from .exceptions import ExportError
@@ -78,6 +78,7 @@ def export_table(
     format: str | None = None,
     overwrite: bool = True,
     infos: Mapping[str, str] | None = None,
+    coosys: tuple[str, str | None, tuple[str, str]] | None = None,
 ) -> Path:
     """Write ``table`` to ``path`` in VOTable, FITS, ECSV or CSV format.
 
@@ -96,6 +97,10 @@ def export_table(
         For VOTable only: extra ``INFO`` elements (name -> value) written to
         the RESOURCE, e.g. the query identifier and ADQL.  These describe the
         *export*; SkyQuery never writes a ``QUERY_STATUS`` INFO of its own.
+    coosys : (system, epoch, (ra_column, dec_column)), optional
+        For VOTable only: write a ``COOSYS`` element (e.g. ``("ICRS",
+        "J2016.0", ("ra", "dec"))``) and reference it from the position
+        columns, so the coordinate frame and epoch travel with the file.
 
     Returns
     -------
@@ -110,6 +115,13 @@ def export_table(
             vot = from_table(table)
             resource = vot.resources[0]
             resource.type = "results"
+            if coosys is not None:
+                system, epoch, (ra_col, dec_col) = coosys
+                cs = CooSys(ID="skyquery-coosys", system=system, epoch=epoch)
+                resource.coordinate_systems.append(cs)
+                for f in resource.tables[0].fields:
+                    if f.name in (ra_col, dec_col):
+                        f.ref = cs.ID
             for name, value in (infos or {}).items():
                 info = Info(name=name, value=str(value)[:2000])
                 resource.infos.append(info)
@@ -208,7 +220,8 @@ Files
 -----
 results.vot             VOTable 1.x; keeps units, UCDs, descriptions and null values.
                         Open in TOPCAT (File > Load Table) or Aladin.
-results.fits            FITS binary table; keeps units (TUNITn), not UCDs/descriptions.
+results.fits            FITS binary table; keeps units (TUNITn). No UCDs. Column descriptions
+                        survive only as astropy YAML COMMENT cards (other readers ignore them).
 results.csv             Plain CSV; NO units or metadata (see column units below).
                         Empty cells are missing values.
 query.adql              The exact ADQL sent to the service.
@@ -277,7 +290,10 @@ def write_bundle(
             "skyquery_validation_status": str(validation.get("status")),
             "citation": "; ".join(provenance.citations),
         }
-        export_table(table, workdir / "results.vot", format="votable", infos=infos)
+        coosys = None
+        if {"ra", "dec"} <= set(table.colnames):
+            coosys = ("ICRS", provenance.catalogue.get("epoch"), ("ra", "dec"))
+        export_table(table, workdir / "results.vot", format="votable", infos=infos, coosys=coosys)
         export_table(table, workdir / "results.fits", format="fits")
         export_table(table, workdir / "results.csv", format="csv")
         (workdir / "query.adql").write_text((adql or provenance.adql) + "\n", encoding="utf-8", newline="\n")

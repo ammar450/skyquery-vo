@@ -1,0 +1,182 @@
+{
+  "experiment": "E1 live cone-search timing vs radius",
+  "service": "https://gea.esac.esa.int/tap-server/tap",
+  "table": "gaiadr3.gaia_source",
+  "centre_icrs_deg": [
+    56.75,
+    24.1167
+  ],
+  "row_limit": 5000,
+  "repeats": 2,
+  "runs": [
+    {
+      "radius_arcmin": 1,
+      "repeat": 0,
+      "status": "complete",
+      "rows": 11,
+      "wall_clock_s": 23.3816,
+      "request_s": 23.3792,
+      "missing_parallax": 1,
+      "missing_bp": 0,
+      "query_status": "OK"
+    },
+    {
+      "radius_arcmin": 2,
+      "repeat": 0,
+      "status": "complete",
+      "rows": 36,
+      "wall_clock_s": 15.1512,
+      "request_s": 15.1493,
+      "missing_parallax": 3,
+      "missing_bp": 0,
+      "query_status": "OK"
+    },
+    {
+      "radius_arcmin": 4,
+      "repeat": 0,
+      "status": "complete",
+      "rows": 155,
+      "wall_clock_s": 4.9636,
+      "request_s": 4.9591,
+      "missing_parallax": 21,
+      "missing_bp": 2,
+      "query_status": "OK"
+    },
+    {
+      "radius_arcmin": 6,
+      "repeat": 0,
+      "status": "failed",
+      "error": "ServiceError: Service error (HTTP 500): 500 Server Error: 500 for url: https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    {
+      "radius_arcmin": 8,
+      "repeat": 0,
+      "status": "complete",
+      "rows": 515,
+      "wall_clock_s": 24.3717,
+      "request_s": 24.3671,
+      "missing_parallax": 81,
+      "missing_bp": 8,
+      "query_status": "OK"
+    },
+    {
+      "radius_arcmin": 1,
+      "repeat": 1,
+      "status": "complete",
+      "rows": 11,
+      "wall_clock_s": 13.4105,
+      "request_s": 13.4067,
+      "missing_parallax": 1,
+      "missing_bp": 0,
+      "query_status": "OK"
+    },
+    {
+      "radius_arcmin": 2,
+      "repeat": 1,
+      "status": "complete",
+      "rows": 36,
+      "wall_clock_s": 2.9153,
+      "request_s": 2.913,
+      "missing_parallax": 3,
+      "missing_bp": 0,
+      "query_status": "OK"
+    },
+    {
+      "radius_arcmin": 4,
+      "repeat": 1,
+      "status": "complete",
+      "rows": 155,
+      "wall_clock_s": 27.7953,
+      "request_s": 27.7924,
+      "missing_parallax": 21,
+      "missing_bp": 2,
+      "query_status": "OK"
+    },
+    {
+      "radius_arcmin": 6,
+      "repeat": 1,
+      "status": "complete",
+      "rows": 304,
+      "wall_clock_s": 23.0718,
+      "request_s": 23.0678,
+      "missing_parallax": 49,
+      "missing_bp": 4,
+      "query_status": "OK"
+    },
+    {
+      "radius_arcmin": 8,
+      "repeat": 1,
+      "status": "complete",
+      "rows": 515,
+      "wall_clock_s": 14.5537,
+      "request_s": 14.5497,
+      "missing_parallax": 81,
+      "missing_bp": 8,
+      "query_status": "OK"
+    }
+  ],
+  "summary": [
+    {
+      "radius_arcmin": 1,
+      "successful_runs": 2,
+      "rows": 11,
+      "median_wall_clock_s": 18.396,
+      "min_wall_clock_s": 13.411,
+      "max_wall_clock_s": 23.382,
+      "failures": 0
+    },
+    {
+      "radius_arcmin": 2,
+      "successful_runs": 2,
+      "rows": 36,
+      "median_wall_clock_s": 9.033,
+      "min_wall_clock_s": 2.915,
+      "max_wall_clock_s": 15.151,
+      "failures": 0
+    },
+    {
+      "radius_arcmin": 4,
+      "successful_runs": 2,
+      "rows": 155,
+      "median_wall_clock_s": 16.379,
+      "min_wall_clock_s": 4.964,
+      "max_wall_clock_s": 27.795,
+      "failures": 0
+    },
+    {
+      "radius_arcmin": 6,
+      "successful_runs": 1,
+      "rows": 304,
+      "median_wall_clock_s": 23.072,
+      "min_wall_clock_s": 23.072,
+      "max_wall_clock_s": 23.072,
+      "failures": 1
+    },
+    {
+      "radius_arcmin": 8,
+      "successful_runs": 2,
+      "rows": 515,
+      "median_wall_clock_s": 19.463,
+      "min_wall_clock_s": 14.554,
+      "max_wall_clock_s": 24.372,
+      "failures": 0
+    }
+  ],
+  "environment": {
+    "recorded_utc": "2026-12-24T03:28:56.357508+00:00",
+    "software": {
+      "skyquery-vo": "0.1.0",
+      "python": "3.12.6",
+      "pyvo": "1.10.0",
+      "astropy": "8.0.3",
+      "numpy": "2.5.5",
+      "requests": "2.34.2",
+      "platform": "Windows 11 (AMD64)"
+    },
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python_implementation": "CPython",
+    "note": "Client-side wall-clock timings over the public internet from one residential connection; they include network latency, queueing and transfer, not only server time."
+  },
+  "skyquery_version": "0.1.0"
+}

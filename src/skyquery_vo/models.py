@@ -102,7 +102,11 @@ class QueryResult:
                 "skyquery_validation_status": self.status,
                 "citation": "; ".join(self.provenance.citations),
             }
-        return export_table(self.table, path, format=format, infos=infos)
+        coosys = None
+        if infos is not None:
+            spec = self.catalogue
+            coosys = ("ICRS", spec.epoch, (spec.ra_column, spec.dec_column))
+        return export_table(self.table, path, format=format, infos=infos, coosys=coosys)
 
     def save_provenance(self, path: str | Path) -> Path:
         """Write the provenance record as JSON."""
