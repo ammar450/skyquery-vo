@@ -150,7 +150,9 @@ class TestTargets:
         from astropy.coordinates.name_resolve import NameResolveError
 
         def boom(name, frame="icrs"):
-            raise NameResolveError("All Sesame queries failed. Request took longer than the allowed 30.0 seconds")
+            raise NameResolveError(
+                "All Sesame queries failed. Request took longer than the allowed 30.0 seconds"
+            )
 
         monkeypatch.setattr(coords.SkyCoord, "from_name", staticmethod(boom))
         monkeypatch.setattr(coords, "_RESOLVER_CACHE", coords._LRU(4))

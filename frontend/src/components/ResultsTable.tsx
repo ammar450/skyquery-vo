@@ -143,6 +143,8 @@ export function ResultsTable({ rows, columns, activeId, onActivate, selected, on
     getScrollElement: () => scroller.current,
     estimateSize: () => ROW_H,
     overscan: 12,
+    // first paint before the scroll container is measured (also used by jsdom tests)
+    initialRect: { width: 1000, height: 400 },
   })
 
   const exportSelected = () => {

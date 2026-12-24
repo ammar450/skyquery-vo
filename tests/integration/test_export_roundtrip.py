@@ -129,6 +129,9 @@ def test_bundle_zip(result, tmp_path):
         }
         assert names == expected
         zf.extractall(tmp_path / "x")
+    # LF line endings on every platform, so `sha256sum -c SHA256SUMS` works (regression: CRLF on Windows)
+    for name in ("SHA256SUMS", "README.txt", "query.adql", "reproduce.py", "provenance.json"):
+        assert b"\r\n" not in (tmp_path / "x" / name).read_bytes(), name
     sums = (tmp_path / "x" / "SHA256SUMS").read_text().splitlines()
     for line in sums:
         digest, name = line.split("  ")

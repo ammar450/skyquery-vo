@@ -110,7 +110,9 @@ class QueryResult:
 
     def save_validation_report(self, path: str | Path) -> Path:
         p = Path(path)
-        p.write_text(json.dumps(self.validation_report.to_dict(), indent=2) + "\n", encoding="utf-8")
+        p.write_text(
+            json.dumps(self.validation_report.to_dict(), indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
         return p
 
     def save_bundle(self, path: str | Path) -> Path:

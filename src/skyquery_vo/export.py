@@ -280,12 +280,14 @@ def write_bundle(
         export_table(table, workdir / "results.vot", format="votable", infos=infos)
         export_table(table, workdir / "results.fits", format="fits")
         export_table(table, workdir / "results.csv", format="csv")
-        (workdir / "query.adql").write_text((adql or provenance.adql) + "\n", encoding="utf-8")
+        (workdir / "query.adql").write_text((adql or provenance.adql) + "\n", encoding="utf-8", newline="\n")
         provenance.save(workdir / "provenance.json")
         (workdir / "validation_report.json").write_text(
-            json.dumps(dict(validation), indent=2, default=str) + "\n", encoding="utf-8"
+            json.dumps(dict(validation), indent=2, default=str) + "\n", encoding="utf-8", newline="\n"
         )
-        (workdir / "reproduce.py").write_text(render_reproduce_script(provenance), encoding="utf-8")
+        (workdir / "reproduce.py").write_text(
+            render_reproduce_script(provenance), encoding="utf-8", newline="\n"
+        )
         files = [
             "results.vot",
             "results.fits",
@@ -297,11 +299,11 @@ def write_bundle(
         ]
         units = {c: (str(table[c].unit) if table[c].unit is not None else None) for c in table.colnames}
         (workdir / "README.txt").write_text(
-            _readme(provenance, [*files, "README.txt"], units), encoding="utf-8"
+            _readme(provenance, [*files, "README.txt"], units), encoding="utf-8", newline="\n"
         )
         files.append("README.txt")
         sums = "".join(f"{sha256_file(workdir / f)}  {f}\n" for f in files)
-        (workdir / "SHA256SUMS").write_text(sums, encoding="utf-8")
+        (workdir / "SHA256SUMS").write_text(sums, encoding="utf-8", newline="\n")
         files.append("SHA256SUMS")
 
         if as_zip:

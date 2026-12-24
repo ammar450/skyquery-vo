@@ -115,7 +115,7 @@ class ProvenanceRecord:
     def save(self, path: str | Path) -> Path:
         """Write the record as UTF-8 JSON and return the path."""
         p = Path(path)
-        p.write_text(self.to_json() + "\n", encoding="utf-8")
+        p.write_text(self.to_json() + "\n", encoding="utf-8", newline="\n")
         return p
 
     @classmethod

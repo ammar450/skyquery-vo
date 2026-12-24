@@ -52,7 +52,9 @@ export function SkyViewer({ target, radiusDeg, rows, activeId, focusActive, onSe
   const el = useRef<HTMLDivElement>(null)
   const st = useRef<AladinState | null>(null)
   const onSelectRef = useRef(onSelect)
-  onSelectRef.current = onSelect
+  useEffect(() => {
+    onSelectRef.current = onSelect
+  }, [onSelect])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [error, setError] = useState<string>('')
   const [layers, setLayers] = useState<Layers>({ sources: true, cone: true, target: true })

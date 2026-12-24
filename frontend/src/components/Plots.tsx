@@ -19,7 +19,9 @@ function Chart({ data, layout, onPick, label }: {
 }) {
   const el = useRef<HTMLDivElement>(null)
   const pick = useRef(onPick)
-  pick.current = onPick
+  useEffect(() => {
+    pick.current = onPick
+  }, [onPick])
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
