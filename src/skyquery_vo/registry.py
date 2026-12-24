@@ -202,13 +202,16 @@ CATALOGUES: dict[str, CatalogueSpec] = {
         reference_url="https://dc.g-vo.org/tableinfo/gaia.dr3lite",
         provider="GAVO Data Center (Heidelberg)",
         notes=(
-            "A reduced-column copy of the Gaia DR3 gaia_source table maintained by GAVO. "
-            "It contains all DR3 sources but only a subset of columns. The service could "
-            "not be reached from the development environment, so this table's schema has "
-            "not yet been verified by SkyQuery's maintainers; run `skyquery inspect "
-            "gaia_dr3_gavo` before relying on it."
+            "A reduced-column copy of the Gaia DR3 gaia_source table maintained by GAVO "
+            "(27 columns, all DR3 sources). Schema verified against TAP_SCHEMA on "
+            "2026-12-24: all columns used by SkyQuery are present with matching units. "
+            "Parallax, proper motions, photometry and RUWE are stored as 32-bit floats "
+            "(ESA serves 64-bit for parallax/pm), so values agree with the ESA archive "
+            "only to float32 precision (max |diff| ~1e-6 mas in a 304-source test cone; "
+            "identical source sets and null patterns). Service limits from VOSI: "
+            "default MAXREC 20000, hard limit 16000000."
         ),
-        schema_verified=False,
+        schema_verified=True,
     ),
 }
 

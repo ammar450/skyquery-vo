@@ -12,7 +12,7 @@ import astropy.units as u
 import pytest
 
 from skyquery_vo import SkyQuery
-from skyquery_vo.exceptions import ServiceError
+from skyquery_vo.exceptions import ServiceError, TargetResolutionError
 
 pytestmark = pytest.mark.live
 
@@ -25,10 +25,13 @@ def live_client():
 
 
 def _run_or_report(fn):
+    """Transient outages are reported as skips (clearly labelled); other errors fail."""
     try:
         return fn()
-    except ServiceError as exc:
-        pytest.fail(f"Remote service failure (not necessarily a SkyQuery bug): {exc}")
+    except (ServiceError, TargetResolutionError) as exc:
+        if getattr(exc, "transient", False):
+            pytest.skip(f"REMOTE SERVICE UNAVAILABLE (not a SkyQuery result): {exc}")
+        pytest.fail(f"Remote service error (not necessarily a SkyQuery bug): {exc}")
 
 
 @pytest.mark.parametrize("catalogue", ["gaia_dr3", "gaia_dr3_gavo"])
@@ -51,5 +54,5 @@ def test_schema_matches_registry(live_client, catalogue):
 
 
 def test_name_resolution(live_client):
-    t = live_client.resolve_target("Vega")
+    t = _run_or_report(lambda: live_client.resolve_target("Vega"))
     assert t.ra_deg == pytest.approx(279.2347, abs=0.01)

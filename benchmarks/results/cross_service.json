@@ -1,0 +1,113 @@
+{
+  "experiment": "E4 cross-service consistency (same ADQL cone on two Gaia DR3 TAP services)",
+  "centre_icrs_deg": [
+    56.75,
+    24.1167
+  ],
+  "radius_deg": 0.1,
+  "row_limit": 2000,
+  "runs": [
+    {
+      "catalogue": "gaia_dr3",
+      "service": "https://gea.esac.esa.int/tap-server/tap",
+      "table": "gaiadr3.gaia_source",
+      "rows": 304,
+      "status": "complete",
+      "query_status": "OK",
+      "wall_clock_s": 38.212,
+      "identifier_sha256": "4b53da348404805e84db2281b05be79477acdfe213f5f1505cd85a75cb7799ec",
+      "missing_values": {
+        "source_id": 0,
+        "ra": 0,
+        "dec": 0,
+        "parallax": 49,
+        "parallax_error": 49,
+        "pmra": 49,
+        "pmdec": 49,
+        "phot_g_mean_mag": 0,
+        "phot_bp_mean_mag": 4,
+        "phot_rp_mean_mag": 2,
+        "ruwe": 49
+      }
+    },
+    {
+      "catalogue": "gaia_dr3_gavo",
+      "service": "https://dc.g-vo.org/tap",
+      "table": "gaia.dr3lite",
+      "rows": 304,
+      "status": "complete",
+      "query_status": "OK",
+      "wall_clock_s": 0.3448,
+      "identifier_sha256": "4b53da348404805e84db2281b05be79477acdfe213f5f1505cd85a75cb7799ec",
+      "missing_values": {
+        "source_id": 0,
+        "ra": 0,
+        "dec": 0,
+        "parallax": 49,
+        "parallax_error": 49,
+        "pmra": 49,
+        "pmdec": 49,
+        "phot_g_mean_mag": 0,
+        "phot_bp_mean_mag": 4,
+        "phot_rp_mean_mag": 2,
+        "ruwe": 49
+      }
+    }
+  ],
+  "comparison": {
+    "common_ids": 304,
+    "only_in_esa": 0,
+    "only_in_gavo": 0,
+    "identifier_checksums_equal": true,
+    "columns": {
+      "ra": {
+        "compared": 304,
+        "max_abs_diff": 0.0,
+        "null_pattern_identical": true
+      },
+      "dec": {
+        "compared": 304,
+        "max_abs_diff": 0.0,
+        "null_pattern_identical": true
+      },
+      "parallax": {
+        "compared": 255,
+        "max_abs_diff": 2.238801064535778e-07,
+        "null_pattern_identical": true
+      },
+      "pmra": {
+        "compared": 255,
+        "max_abs_diff": 1.5018065795402435e-06,
+        "null_pattern_identical": true
+      },
+      "phot_g_mean_mag": {
+        "compared": 304,
+        "max_abs_diff": 0.0,
+        "null_pattern_identical": true
+      },
+      "phot_bp_mean_mag": {
+        "compared": 300,
+        "max_abs_diff": 0.0,
+        "null_pattern_identical": true
+      },
+      "ruwe": {
+        "compared": 255,
+        "max_abs_diff": 0.0,
+        "null_pattern_identical": true
+      }
+    }
+  },
+  "environment": {
+    "recorded_utc": "2026-12-24T03:43:06.133086+00:00",
+    "software": {
+      "skyquery-vo": "0.1.0",
+      "python": "3.12.6",
+      "pyvo": "1.10.0",
+      "astropy": "8.0.3",
+      "numpy": "2.5.5",
+      "requests": "2.34.2",
+      "platform": "Windows 11 (AMD64)"
+    },
+    "note": "Wall-clock times include network latency from one client location and are not server computation times."
+  }
+}

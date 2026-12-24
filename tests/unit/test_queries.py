@@ -128,7 +128,7 @@ class TestRegistry:
     def test_to_dict_has_citation(self):
         d = SPEC.to_dict()
         assert "Gaia Collaboration" in d["citation"] and d["schema_verified"] is True
-        assert get_catalogue("gaia_dr3_gavo").to_dict()["schema_verified"] is False
+        assert all(c.schema_verified for c in list_catalogues())  # both verified live on 2026-12-24
 
     def test_discover_services_with_stub(self):
         from skyquery_vo.registry import discover_tap_services
