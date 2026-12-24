@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+
+<INFO name="JOBID" value="87742efe-ff43-11f1-97d3-bc97e148b76b-O" ucd="meta.id;meta.query"/>
+<INFO name="JOBNAME" value=""/>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 2001
+  source_id,
+  ra,
+  dec,
+  parallax,
+  parallax_error,
+  pmra,
+  pmdec,
+  phot_g_mean_mag,
+  phot_bp_mean_mag,
+  phot_rp_mean_mag,
+  ruwe,
+  DISTANCE(POINT(&#039;ICRS&#039;, ra, dec), POINT(&#039;ICRS&#039;, 56.75, 24.1167)) AS ang_sep
+FROM gaiadr3.gaia_source
+WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, ra, dec), CIRCLE(&#039;ICRS&#039;, 56.75, 24.1167, 0.05))
+ORDER BY ang_sep ASC" ucd="meta.query"/>
+
+<PARAM name="CITATION" ucd="meta.bib" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/credits">
+<DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
+</PARAM>
+<PARAM name="RELEASE" ucd="meta.version" datatype="char" arraysize="*" value="Gaia DR3">
+<DESCRIPTION>Gaia data release</DESCRIPTION>
+</PARAM>
+<PARAM name="HELP" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/archive">
+<DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
+</PARAM>
+<PARAM name="ISSUES" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+<DESCRIPTION>Known issues in the data:</DESCRIPTION>
+</PARAM>
+<PARAM name="DATA" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia/data-access">
+<DESCRIPTION>Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="TERMS" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+<DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="HOME" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia">
+<DESCRIPTION>Gaia mission home:</DESCRIPTION>
+</PARAM>
+<PARAM name="PUBLISHER" ucd="meta.id;meta.curation" datatype="char" arraysize="*" value="ESA/Gaia/DPAC">
+<DESCRIPTION>Dataset publisher</DESCRIPTION>
+</PARAM>
+<PARAM name="CREATOR" ucd="meta.ref" datatype="char" arraysize="*" value="Gaia Collaboration">
+<DESCRIPTION>Dataset creator</DESCRIPTION>
+</PARAM>
+
+<COOSYS ID="GAIADR3" epoch="J2016.0" system="ICRS" />
+
+<RESOURCE>
+  <COOSYS ID="t231570-coosys-1" epoch="J2016.0" system="ICRS"/>
+</RESOURCE>
+<TABLE>
+<FIELD ID="SOURCE_ID" datatype="long" name="source_id" ucd="meta.id">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" ref="t231570-coosys-1" ucd="pos.eq.ra;meta.main" unit="deg" utype="stc:AstroCoords.Position3D.Value3.C1">
+<DESCRIPTION>Right ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" ref="t231570-coosys-1" ucd="pos.eq.dec;meta.main" unit="deg" utype="stc:AstroCoords.Position3D.Value3.C2">
+<DESCRIPTION>Declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="parallax" ucd="pos.parallax.trig" unit="mas">
+<DESCRIPTION>Parallax</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="parallax_error" ucd="stat.error;pos.parallax.trig" unit="mas">
+<DESCRIPTION>Standard error of parallax</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="pmra" ucd="pos.pm;pos.eq.ra" unit="mas.yr**-1" utype="stc:AstroCoords.Velocity3D.Value3.C1">
+<DESCRIPTION>Proper motion in right ascension direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="pmdec" ucd="pos.pm;pos.eq.dec" unit="mas.yr**-1" utype="stc:AstroCoords.Velocity3D.Value3.C2">
+<DESCRIPTION>Proper motion in declination direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_g_mean_mag" ucd="phot.mag;em.opt" unit="mag">
+<DESCRIPTION>G-band mean magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_bp_mean_mag" ucd="phot.mag;em.opt.B" unit="mag">
+<DESCRIPTION>Integrated BP mean magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_rp_mean_mag" ucd="phot.mag;em.opt.R" unit="mag">
+<DESCRIPTION>Integrated RP mean magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ruwe" ucd="stat.error">
+<DESCRIPTION>Renormalised unit weight error</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ang_sep"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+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
+8VdBgerIP3AzMT+pXDYHF4FP
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+<RESOURCE type="meta" utype="adhoc:service" name="ancillary">
+    <DESCRIPTION>Retrieve DataLink file containing ancillary data for source</DESCRIPTION>
+    <PARAM name="standardID" datatype="char" arraysize="*" value="ivo://ivoa.net/std/DataLink#links-1.0"/>
+    <PARAM name="accessURL" datatype="char" arraysize="*" value="https://gea.esac.esa.int/data-server/datalink/links"/>
+    <PARAM name="contentType" datatype="char" arraysize="*" value="application/x-votable+xml;content=datalink"/>
+    <GROUP name="inputParams">
+        <PARAM name="ID"  datatype="long"  value="" ref="SOURCE_ID"/>
+        <PARAM name="RELEASE" datatype="char" arraysize="*" value="Gaia DR3"/>
+    </GROUP>
+</RESOURCE>
+</VOTABLE>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 8.0.3
+     http://www.astropy.org/ -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.4.xsd">
+ <DESCRIPTION>
+  SYNTHETIC TEST FIXTURE - not astronomical data
+ </DESCRIPTION>
+ <RESOURCE type="results">
+  <INFO ID="SYNTHETIC" name="SYNTHETIC" value="true"/>
+  <INFO ID="QUERY_STATUS" name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+   <FIELD ID="source_id" datatype="long" name="source_id" ucd="meta.id">
+    <DESCRIPTION>
+     SYNTHETIC identifier (test fixture)
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="ra" datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg"/>
+   <FIELD ID="dec" datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg"/>
+   <FIELD ID="parallax" datatype="double" name="parallax" ucd="pos.parallax.trig" unit="mas"/>
+   <FIELD ID="parallax_error" datatype="double" name="parallax_error" unit="mas"/>
+   <FIELD ID="pmra" datatype="double" name="pmra" unit="mas.yr**-1"/>
+   <FIELD ID="pmdec" datatype="double" name="pmdec" unit="mas.yr**-1"/>
+   <FIELD ID="phot_g_mean_mag" datatype="double" name="phot_g_mean_mag" ucd="phot.mag;em.opt" unit="mag"/>
+   <FIELD ID="phot_bp_mean_mag" datatype="double" name="phot_bp_mean_mag" unit="mag"/>
+   <FIELD ID="phot_rp_mean_mag" datatype="double" name="phot_rp_mean_mag" unit="mag"/>
+   <FIELD ID="ruwe" datatype="double" name="ruwe"/>
+   <FIELD ID="ang_sep" datatype="double" name="ang_sep"/>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>65225812899613312</TD>
+      <TD>56.809479268710376</TD>
+      <TD>24.061416455385142</TD>
+      <TD>8.342954791687431</TD>
+      <TD>0.12334817515308749</TD>
+      <TD>19.52613811074009</TD>
+      <TD>-48.46027153101078</TD>
+      <TD>11.787905335241419</TD>
+      <TD>12.357441645843625</TD>
+      <TD>10.859706042852922</TD>
+      <TD>0.8731964840504366</TD>
+      <TD>0.07748171952964919</TD>
+     </TR>
+     <TR>
+      <TD>65225812899614336</TD>
+      <TD>56.85164852850319</TD>
+      <TD>24.119770422857158</TD>
+      <TD>5.283678179072377</TD>
+      <TD>0.09690177625176538</TD>
+      <TD>14.866480578358972</TD>
+      <TD>-46.35550655206786</TD>
+      <TD>11.480320151259667</TD>
+      <TD>11.684054393311742</TD>
+      <TD>10.774445665338613</TD>
+      <TD>1.232915057101191</TD>
+      <TD>0.09282694298807757</TD>
+     </TR>
+     <TR>
+      <TD>65225812899615360</TD>
+      <TD>56.790923346054846</TD>
+      <TD>24.03888893707129</TD>
+      <TD>6.613576358439673</TD>
+      <TD>0.31401901005105476</TD>
+      <TD>18.822614208306724</TD>
+      <TD>-47.357038156113276</TD>
+      <TD>11.185869845676557</TD>
+      <TD>12.215917575478302</TD>
+      <TD>10.277579697857036</TD>
+      <TD>1.20621778904028</TD>
+      <TD>0.08631155988113551</TD>
+     </TR>
+     <TR>
+      <TD>65225812899616384</TD>
+      <TD>56.764850846672275</TD>
+      <TD>24.072212216517123</TD>
+      <TD>4.448165890298734</TD>
+      <TD>0.041092163821464016</TD>
+      <TD>19.802998109197855</TD>
+      <TD>-47.0176744788512</TD>
+      <TD>13.563453823533083</TD>
+      <TD>13.917914904594522</TD>
+      <TD>12.779623523367567</TD>
+      <TD>1.4970715013543046</TD>
+      <TD>0.04650687962731583</TD>
+     </TR>
+     <TR>
+      <TD>65225812899617408</TD>
+      <TD>56.692363525749926</TD>
+      <TD>24.12744426630911</TD>
+      <TD>5.3656933903225354</TD>
+      <TD>0.03712653381132615</TD>
+      <TD>20.126617972006613</TD>
+      <TD>-43.278202753227845</TD>
+      <TD>14.306853236974415</TD>
+      <TD>14.774452541538201</TD>
+      <TD>13.4617906685573</TD>
+      <TD>1.0890112472113262</TD>
+      <TD>0.053691684647507655</TD>
+     </TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>
