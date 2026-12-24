@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the exact error message.
+    validations: { required: true }
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Code or CLI command. If possible attach the query's provenance.json (it contains the ADQL and versions).
+      render: python
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Python library, CLI, Web API, Frontend, Documentation, Other]
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `python -c "import skyquery_vo.provenance as p; print(p.software_versions())"`
+  - type: checkboxes
+    id: service
+    attributes:
+      label: Remote service
+      options:
+        - label: I checked whether the remote VO service was available at the time (failures may be outages, not bugs).

@@ -1,0 +1,24 @@
+# Local deployment:  docker compose up --build   ->  http://localhost:8080
+# (if port 8080 is taken: SKYQUERY_WEB_PORT=8090 docker compose up --build)
+services:
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SKYQUERY_CORS_ORIGINS: "http://localhost:${SKYQUERY_WEB_PORT:-8080}"
+      # nginx in the web container sets X-Forwarded-For; trusted only inside this network
+      SKYQUERY_TRUST_PROXY: "1"
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "${SKYQUERY_WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

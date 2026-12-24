@@ -1,0 +1,22 @@
+name: Live VO services (manual)
+
+# Small, bounded queries against real public services. Manual only, so that
+# routine CI never places load on shared astronomical infrastructure.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[api,dev]"
+      - run: pytest tests/live -v -rs
+        env:
+          SKYQUERY_LIVE_TESTS: "1"

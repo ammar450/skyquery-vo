@@ -1,0 +1,17 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+htmlcov
+.coverage
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+notebooks/.ipynb_checkpoints
+outputs
+.env
+frontend/coverage
