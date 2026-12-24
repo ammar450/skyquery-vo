@@ -77,7 +77,7 @@ class QueryResult:
         ]
         g = self.catalogue.column("g_mag")
         if g is not None and g.name in t.colnames and len(t):
-            vals = np.ma.compressed(np.ma.asarray(t[g.name], dtype=float))
+            vals: np.ndarray = np.ma.compressed(np.ma.asarray(t[g.name], dtype=float))
             vals = vals[np.isfinite(vals)]
             if vals.size:
                 lines.append(f"G range    : {vals.min():.2f} .. {vals.max():.2f} mag (apparent)")

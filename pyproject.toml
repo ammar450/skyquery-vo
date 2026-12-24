@@ -66,7 +66,7 @@ skyquery_vo = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tests"]
+pythonpath = [".", "tests"]
 addopts = "-ra --strict-markers"
 markers = [
   "live: queries real public VO services (opt-in: SKYQUERY_LIVE_TESTS=1)",

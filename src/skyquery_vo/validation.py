@@ -383,8 +383,8 @@ def _quality_checks(
 
     # Coordinates: finite and in range, and inside the requested cone
     if spec.ra_column in present and spec.dec_column in present:
-        ra = np.ma.filled(np.ma.asarray(table[spec.ra_column], dtype=float), np.nan)
-        dec = np.ma.filled(np.ma.asarray(table[spec.dec_column], dtype=float), np.nan)
+        ra: np.ndarray = np.ma.filled(np.ma.asarray(table[spec.ra_column], dtype=float), np.nan)
+        dec: np.ndarray = np.ma.filled(np.ma.asarray(table[spec.dec_column], dtype=float), np.nan)
         if table[spec.ra_column].unit is not None and u.Unit(table[spec.ra_column].unit) != u.deg:
             ra = (ra * u.Unit(table[spec.ra_column].unit)).to_value(u.deg)
         if table[spec.dec_column].unit is not None and u.Unit(table[spec.dec_column].unit) != u.deg:
