@@ -104,7 +104,9 @@ def create_app(settings: Settings | None = None, client: SkyQuery | None = None)
 
     @app.exception_handler(TargetResolutionError)
     async def _unresolved(_: Request, exc: TargetResolutionError) -> JSONResponse:
-        return _error(404, "target_not_resolved", str(exc), transient=True)
+        if exc.transient:
+            return _error(503, "resolver_unavailable", str(exc), transient=True)
+        return _error(404, "target_not_resolved", str(exc))
 
     @app.exception_handler(ServiceTimeoutError)
     async def _timeout(_: Request, exc: ServiceTimeoutError) -> JSONResponse:

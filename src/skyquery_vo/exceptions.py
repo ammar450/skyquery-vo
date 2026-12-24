@@ -22,7 +22,15 @@ class CoordinateError(InvalidInputError):
 
 
 class TargetResolutionError(SkyQueryError):
-    """An object name could not be resolved to coordinates."""
+    """An object name could not be resolved to coordinates.
+
+    ``transient`` is ``True`` when the resolver could not be reached or timed
+    out (try again later) rather than not knowing the name.
+    """
+
+    def __init__(self, message: str, *, transient: bool = False) -> None:
+        super().__init__(message)
+        self.transient = transient
 
 
 class UnknownCatalogueError(InvalidInputError, KeyError):

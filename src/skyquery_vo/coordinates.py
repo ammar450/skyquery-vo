@@ -293,10 +293,17 @@ def resolve_name(name: str, *, timeout: float = 15.0, use_cache: bool = True) ->
         with data_conf.set_temp("remote_timeout", timeout):
             coord = SkyCoord.from_name(clean, frame="icrs")
     except NameResolveError as exc:
-        raise TargetResolutionError(f"Could not resolve {clean!r} with CDS Sesame: {exc}") from exc
+        text = str(exc)
+        if any(s in text for s in ("took longer", "timed out", "Unable to retrieve", "Connection")):
+            raise TargetResolutionError(
+                f"The CDS Sesame name resolver did not respond for {clean!r}; it may be "
+                "temporarily unavailable. Try again, or enter RA/Dec coordinates directly.",
+                transient=True,
+            ) from exc
+        raise TargetResolutionError(f"CDS Sesame does not know the name {clean!r}.") from exc
     except Exception as exc:  # network errors surface as various types
         raise TargetResolutionError(
-            f"Name resolution for {clean!r} failed (resolver unreachable?): {exc}"
+            f"Name resolution for {clean!r} failed (resolver unreachable?): {exc}", transient=True
         ) from exc
 
     coord = coord.icrs

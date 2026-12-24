@@ -138,12 +138,25 @@ class TestTargets:
         from astropy.coordinates.name_resolve import NameResolveError
 
         def boom(name, frame="icrs"):
-            raise NameResolveError("not found")
+            raise NameResolveError("Unable to find coordinates for name 'NoSuchObject123'")
 
         monkeypatch.setattr(coords.SkyCoord, "from_name", staticmethod(boom))
         monkeypatch.setattr(coords, "_RESOLVER_CACHE", coords._LRU(4))
-        with pytest.raises(TargetResolutionError, match="Could not resolve"):
+        with pytest.raises(TargetResolutionError, match="does not know") as exc:
             resolve_name("NoSuchObject123")
+        assert exc.value.transient is False
+
+    def test_resolver_timeout_is_transient(self, monkeypatch):
+        from astropy.coordinates.name_resolve import NameResolveError
+
+        def boom(name, frame="icrs"):
+            raise NameResolveError("All Sesame queries failed. Request took longer than the allowed 30.0 seconds")
+
+        monkeypatch.setattr(coords.SkyCoord, "from_name", staticmethod(boom))
+        monkeypatch.setattr(coords, "_RESOLVER_CACHE", coords._LRU(4))
+        with pytest.raises(TargetResolutionError, match="did not respond") as exc:
+            resolve_name("Vega")
+        assert exc.value.transient is True
 
     def test_network_failure_is_reported(self, monkeypatch):
         def boom(name, frame="icrs"):
