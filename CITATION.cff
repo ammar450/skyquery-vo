@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. Please also cite the data sources (for Gaia DR3, see the citations in each provenance record)."
+type: software
+title: "SkyQuery VO: a reproducible Virtual Observatory client for astronomical data discovery"
+abstract: >-
+  SkyQuery VO queries Gaia DR3 through IVOA TAP services using PyVO, checks
+  whether each result is complete for the query that was asked, and records
+  provenance and reproducibility bundles for every query.
+authors:
+  - family-names: Yousaf
+    given-names: Ammar
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/ammar450/skyquery-vo"
+keywords:
+  - astronomy
+  - virtual observatory
+  - IVOA
+  - TAP
+  - ADQL
+  - VOTable
+  - Gaia
+  - reproducibility

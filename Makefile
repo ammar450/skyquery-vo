@@ -13,8 +13,8 @@ install-frontend:
 	cd frontend && $(NPM) ci
 
 lint:
-	ruff check src api tests scripts benchmarks
-	ruff format --check src api tests scripts benchmarks
+	ruff check src api tests scripts benchmarks examples
+	ruff format --check src api tests scripts benchmarks examples
 
 typecheck:
 	mypy

@@ -1,0 +1,62 @@
+site_name: SkyQuery VO
+site_description: A reproducible Virtual Observatory client for astronomical data discovery
+repo_url: https://github.com/ammar450/skyquery-vo
+repo_name: ammar450/skyquery-vo
+edit_uri: edit/main/docs/
+copyright: MIT licensed · Gaia data © ESA/Gaia/DPAC
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle: { icon: material/brightness-4, name: Light mode }
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle: { icon: material/brightness-7, name: Dark mode }
+  features: [navigation.sections, content.code.copy, search.highlight]
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options: { docstring_style: numpy, show_source: false, members_order: source }
+
+nav:
+  - Home: index.md
+  - Tutorials:
+      - 1. Gaia DR3 around the Pleiades: tutorials/01-pleiades-gaia-dr3.md
+      - 2. Detecting incomplete results: tutorials/02-detecting-incomplete-results.md
+      - 3. Reproducing and sharing: tutorials/03-reproducing-and-sharing.md
+      - TOPCAT: tutorials/topcat-interoperability.md
+      - Aladin: tutorials/aladin-visualization.md
+  - Architecture:
+      - Overview: architecture/overview.md
+      - Provenance schema: architecture/provenance-schema.md
+      - Decisions:
+          - Index: decisions/README.md
+          - 0001 Use PyVO: decisions/0001-use-pyvo.md
+          - 0002 Astropy tables: decisions/0002-astropy-tables.md
+          - 0003 Independent package: decisions/0003-independent-package.md
+          - 0004 Service failures: decisions/0004-service-failures.md
+          - 0005 Completeness: decisions/0005-completeness-representation.md
+          - 0006 Metadata preservation: decisions/0006-metadata-preservation.md
+          - 0007 Async queries: decisions/0007-async-queries.md
+  - Research notes: research-notes.md
+  - Evaluation: evaluation.md
+  - Deployment: deployment.md
+  - API reference: reference.md

@@ -1,6 +1,6 @@
 # Tutorial 3: Reproducing and sharing astronomical catalogue queries
 
-> This page is generated from the executed notebook [`notebooks/03_reproducing_and_sharing.ipynb`](../../notebooks/03_reproducing_and_sharing.ipynb). The outputs shown are from a real run on 2026-12-24 against the live services; your numbers may differ if the services change.
+> This page is generated from the executed notebook [`notebooks/03_reproducing_and_sharing.ipynb`](https://github.com/ammar450/skyquery-vo/blob/main/notebooks/03_reproducing_and_sharing.ipynb). The outputs shown are from a real run on 2026-12-24 against the live services; your numbers may differ if the services change.
 
 **Research question.** A colleague should be able to see exactly what we
 queried, load the same table in their own tools, and re-run the query months

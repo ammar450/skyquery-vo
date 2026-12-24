@@ -18,7 +18,7 @@ and each format keeps a different amount of metadata.
   browser's CSV export starts with a `# units:` comment line.
 
 Measured on a live 304-row result
-([`benchmarks/results/export_formats.json`](../../benchmarks/results/export_formats.json)):
+([`benchmarks/results/export_formats.json`](https://github.com/ammar450/skyquery-vo/blob/main/benchmarks/results/export_formats.json)):
 VOTable kept 10/10 units, 12/12 UCDs and 12/12 descriptions. FITS kept 10/10
 units and 0/12 UCDs. CSV kept no metadata. All formats kept the 49 parallax
 nulls and exact `source_id` values when read back with astropy.

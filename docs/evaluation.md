@@ -2,8 +2,8 @@
 
 A small, reproducible evaluation of SkyQuery VO 0.1.0. All numbers below were
 measured on 2026-12-24. The raw results are in
-[`benchmarks/results/`](../benchmarks/results/) and the script is
-[`benchmarks/run_benchmarks.py`](../benchmarks/run_benchmarks.py).
+[`benchmarks/results/`](https://github.com/ammar450/skyquery-vo/tree/main/benchmarks/results) and the script is
+[`benchmarks/run_benchmarks.py`](https://github.com/ammar450/skyquery-vo/blob/main/benchmarks/run_benchmarks.py).
 
 The experiments fall into three groups, kept apart throughout:
 

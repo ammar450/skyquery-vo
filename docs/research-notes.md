@@ -96,7 +96,7 @@ combines them with the priority ERROR > OVERFLOW > OK, and also records any
 
 ## Technical decisions
 
-Each decision has a longer write-up in [`docs/decisions/`](decisions/).
+Each decision has a longer write-up in [`docs/decisions/`](decisions/README.md).
 
 - **Probe row for user limits.** A query for N rows requests `TOP N+1` and
   `MAXREC N+1`. If N+1 rows return, the result is `user_limited` and the extra

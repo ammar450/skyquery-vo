@@ -23,8 +23,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - run: pip install -e ".[api,dev]"
-      - run: ruff check src api tests scripts benchmarks
-      - run: ruff format --check src api tests scripts benchmarks
+      - run: ruff check src api tests scripts benchmarks examples
+      - run: ruff format --check src api tests scripts benchmarks examples
       - run: mypy
       # Live tests are skipped unless SKYQUERY_LIVE_TESTS=1: CI never contacts VO services.
       - run: pytest --cov=skyquery_vo --cov=api --cov-report=term-missing

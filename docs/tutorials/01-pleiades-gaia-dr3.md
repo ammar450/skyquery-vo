@@ -1,6 +1,6 @@
 # Tutorial 1: Discovering Gaia DR3 sources around the Pleiades
 
-> This page is generated from the executed notebook [`notebooks/01_pleiades_gaia_dr3.ipynb`](../../notebooks/01_pleiades_gaia_dr3.ipynb). The outputs shown are from a real run on 2026-12-24 against the live services; your numbers may differ if the services change.
+> This page is generated from the executed notebook [`notebooks/01_pleiades_gaia_dr3.ipynb`](https://github.com/ammar450/skyquery-vo/blob/main/notebooks/01_pleiades_gaia_dr3.ipynb). The outputs shown are from a real run on 2026-12-24 against the live services; your numbers may differ if the services change.
 
 **Research question.** Which Gaia DR3 sources lie within 0.3° of the centre of
 the Pleiades (M45)? What do their positions, parallaxes, proper motions and

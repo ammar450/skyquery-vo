@@ -72,4 +72,4 @@ TOPCAT, Aladin and DS9 can exchange tables over
 [SAMP](https://www.ivoa.net/documents/SAMP/). SkyQuery does not implement
 SAMP in v0.1. Sending from the browser needs a hub with the Web Profile, and
 no hub was available to test against. Exchange works through the exported
-files instead. SAMP is listed on the [roadmap](../../ROADMAP.md).
+files instead. SAMP is listed on the [roadmap](https://github.com/ammar450/skyquery-vo/blob/main/ROADMAP.md).

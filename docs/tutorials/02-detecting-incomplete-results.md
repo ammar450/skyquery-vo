@@ -1,6 +1,6 @@
 # Tutorial 2: Detecting incomplete Virtual Observatory query results
 
-> This page is generated from the executed notebook [`notebooks/02_detecting_incomplete_results.ipynb`](../../notebooks/02_detecting_incomplete_results.ipynb). The outputs shown are from a real run on 2026-12-24 against the live services; your numbers may differ if the services change.
+> This page is generated from the executed notebook [`notebooks/02_detecting_incomplete_results.ipynb`](https://github.com/ammar450/skyquery-vo/blob/main/notebooks/02_detecting_incomplete_results.ipynb). The outputs shown are from a real run on 2026-12-24 against the live services; your numbers may differ if the services change.
 
 **Research question.** A TAP query returns HTTP 200 and *N* rows. How do we know
 those are **all** the rows that match the query?
