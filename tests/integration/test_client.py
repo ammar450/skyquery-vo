@@ -217,3 +217,9 @@ def test_to_records_stringifies_ids(client, fake_server):
     recs = res.to_records()
     assert recs[1]["source_id"] == str(65225812899613312 + 1024)
     assert recs[0]["parallax"] is None and isinstance(recs[3]["parallax"], float)
+
+
+def test_build_query_returns_query_without_contacting_service(client, fake_server):
+    q = client.build_query((56.75, 24.1167), 0.1, "fake_gaia", limit=100)
+    assert q.adql.startswith("SELECT TOP 101") and q.limit == 100 and q.probe_limit == 101
+    assert fake_server.requests_seen == []

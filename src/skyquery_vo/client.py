@@ -294,8 +294,44 @@ class SkyQuery:
         columns: list[str] | None = None,
         mag_limit: float | None = None,
         order_by_distance: bool = True,
+    ) -> ConeQuery:
+        """Validate inputs and build the cone-search ADQL without running it.
+
+        Takes the same arguments as :meth:`cone_search`. A target name is
+        resolved (this contacts CDS Sesame); coordinates are not.
+
+        Returns
+        -------
+        ConeQuery
+            ``query.adql`` is the exact text :meth:`cone_search` would send.
+
+        Examples
+        --------
+        >>> q = SkyQuery().build_query((56.75, 24.1167), 0.1, limit=100)
+        >>> q.adql.splitlines()[0]
+        'SELECT TOP 101'
+        """
+        return self._prepare(
+            target,
+            radius,
+            catalogue,
+            limit=limit,
+            columns=columns,
+            mag_limit=mag_limit,
+            order_by_distance=order_by_distance,
+        )[2]
+
+    def _prepare(
+        self,
+        target: str | SkyCoord | Target | tuple[Any, Any],
+        radius: u.Quantity | float | str,
+        catalogue: str | CatalogueSpec = "gaia_dr3",
+        *,
+        limit: int | None = None,
+        columns: list[str] | None = None,
+        mag_limit: float | None = None,
+        order_by_distance: bool = True,
     ) -> tuple[Target, CatalogueSpec, ConeQuery]:
-        """Validate inputs and build the ADQL without contacting a catalogue service."""
         tgt = self.resolve_target(target)
         spec = get_catalogue(catalogue)
         radius_q = parse_radius(radius, max_radius=self.max_radius)
@@ -370,7 +406,7 @@ class SkyQuery:
         """
         if mode not in ("auto", "sync", "async"):
             raise InvalidInputError("mode must be 'auto', 'sync' or 'async'")
-        tgt, spec, query = self.build_query(
+        tgt, spec, query = self._prepare(
             target,
             radius,
             catalogue,
@@ -414,7 +450,7 @@ class SkyQuery:
         call :meth:`AsyncConeSearch.wait`, :meth:`AsyncConeSearch.result` or
         :meth:`AsyncConeSearch.cancel`.
         """
-        tgt, spec, query = self.build_query(target, radius, catalogue, **kwargs)
+        tgt, spec, query = self._prepare(target, radius, catalogue, **kwargs)
         svc = self.service(spec)
         job = with_retries(
             lambda: svc.submit_job(query.adql, maxrec=query.probe_limit),

@@ -14,7 +14,7 @@
       "rows": 304,
       "status": "complete",
       "query_status": "OK",
-      "wall_clock_s": 38.212,
+      "wall_clock_s": 47.3395,
       "identifier_sha256": "4b53da348404805e84db2281b05be79477acdfe213f5f1505cd85a75cb7799ec",
       "missing_values": {
         "source_id": 0,
@@ -37,7 +37,7 @@
       "rows": 304,
       "status": "complete",
       "query_status": "OK",
-      "wall_clock_s": 0.3448,
+      "wall_clock_s": 0.4198,
       "identifier_sha256": "4b53da348404805e84db2281b05be79477acdfe213f5f1505cd85a75cb7799ec",
       "missing_values": {
         "source_id": 0,
@@ -98,7 +98,7 @@
     }
   },
   "environment": {
-    "recorded_utc": "2026-12-24T03:43:06.133086+00:00",
+    "recorded_utc": "2026-12-24T03:58:05.909553+00:00",
     "software": {
       "skyquery-vo": "0.1.0",
       "python": "3.12.6",
@@ -108,6 +108,10 @@
       "requests": "2.34.2",
       "platform": "Windows 11 (AMD64)"
     },
-    "note": "Wall-clock times include network latency from one client location and are not server computation times."
-  }
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python_implementation": "CPython",
+    "note": "Client-side wall-clock timings over the public internet from a single client network connection; they include network latency, queueing and transfer, not only server time."
+  },
+  "skyquery_version": "0.1.0"
 }

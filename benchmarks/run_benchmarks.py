@@ -10,6 +10,8 @@ E2  validation.json       Can the validator tell complete, truncated, user-limit
 E3  export_formats.json   File size, write/read time and metadata preserved by
                           VOTable, FITS, ECSV and CSV for one live result.  LIVE data,
                           local measurement.
+E4  cross_service.json    The same cone on the ESA archive and on GAVO: identical
+                          sources? identical values?  LIVE.
 
 Usage:
     python benchmarks/run_benchmarks.py            # all experiments
@@ -61,7 +63,7 @@ def environment() -> dict[str, object]:
         "machine": platform.machine(),
         "processor": platform.processor(),
         "python_implementation": platform.python_implementation(),
-        "note": "Client-side wall-clock timings over the public internet from one residential "
+        "note": "Client-side wall-clock timings over the public internet from a single client network "
         "connection; they include network latency, queueing and transfer, not only server time.",
     }
 
@@ -283,28 +285,80 @@ def e3_export_formats(repeats: int = 5) -> dict[str, object]:
     }
 
 
+# --------------------------------------------------------------------------- E4
+
+
+def e4_cross_service() -> dict[str, object]:
+    client = SkyQuery(timeout=120, retries=1, cache_size=0)
+    out: dict[str, object] = {
+        "experiment": "E4 cross-service consistency (same ADQL cone on two Gaia DR3 TAP services)",
+        "centre_icrs_deg": list(PLEIADES),
+        "radius_deg": 0.1,
+        "row_limit": 2000,
+    }
+    runs, tables = [], {}
+    for cat in ["gaia_dr3", "gaia_dr3_gavo"]:
+        r = client.cone_search(PLEIADES, 0.1 * u.deg, cat, limit=2000, use_cache=False)
+        tables[cat] = r.table
+        runs.append(
+            {
+                "catalogue": cat,
+                "service": r.provenance.service["url"],
+                "table": r.catalogue.table,
+                "rows": len(r),
+                "status": r.status,
+                "query_status": r.validation_report.query_status,
+                "wall_clock_s": r.provenance.execution["wall_clock_seconds"],
+                "identifier_sha256": r.provenance.result["identifier_sha256"],
+                "missing_values": {k: int(v) for k, v in r.validation_report.missing_values.items()},
+            }
+        )
+        time.sleep(2)
+    a, b = tables["gaia_dr3"], tables["gaia_dr3_gavo"]
+    ia = {int(s): i for i, s in enumerate(np.asarray(a["source_id"]))}
+    ib = {int(s): i for i, s in enumerate(np.asarray(b["source_id"]))}
+    common = sorted(set(ia) & set(ib))
+    columns = {}
+    for col in ["ra", "dec", "parallax", "pmra", "phot_g_mean_mag", "phot_bp_mean_mag", "ruwe"]:
+        x = np.ma.filled(np.ma.asarray(a[col][[ia[s] for s in common]]).astype(float), np.nan)
+        y = np.ma.filled(np.ma.asarray(b[col][[ib[s] for s in common]]).astype(float), np.nan)
+        both = ~np.isnan(x) & ~np.isnan(y)
+        columns[col] = {
+            "compared": int(both.sum()),
+            "max_abs_diff": float(np.max(np.abs(x[both] - y[both]))) if both.any() else None,
+            "null_pattern_identical": bool(np.array_equal(np.isnan(x), np.isnan(y))),
+        }
+    out["runs"] = runs
+    out["comparison"] = {
+        "common_ids": len(common),
+        "only_in_esa": len(set(ia) - set(ib)),
+        "only_in_gavo": len(set(ib) - set(ia)),
+        "identifier_checksums_equal": runs[0]["identifier_sha256"] == runs[1]["identifier_sha256"],
+        "columns": columns,
+    }
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="run only the synthetic experiment E2")
     ap.add_argument(
-        "--only", choices=["live_radius", "validation", "export_formats"], help="run one experiment"
+        "--only",
+        choices=["live_radius", "validation", "export_formats", "cross_service"],
+        help="run one experiment",
     )
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     env = environment()
-    exps = [("validation", e2_validation)]
-    if not args.offline:
-        exps = [("live_radius", e1_live_radius), *exps, ("export_formats", e3_export_formats)]
+    all_exps = [
+        ("live_radius", e1_live_radius),
+        ("validation", e2_validation),
+        ("export_formats", e3_export_formats),
+        ("cross_service", e4_cross_service),
+    ]
+    exps = [e for e in all_exps if e[0] == "validation"] if args.offline else all_exps
     if args.only:
-        exps = [
-            e
-            for e in [
-                ("live_radius", e1_live_radius),
-                ("validation", e2_validation),
-                ("export_formats", e3_export_formats),
-            ]
-            if e[0] == args.only
-        ]
+        exps = [e for e in all_exps if e[0] == args.only]
     for name, fn in exps:
         try:
             data = fn()

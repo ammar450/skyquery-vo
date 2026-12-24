@@ -57,7 +57,7 @@
     "machine": "AMD64",
     "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
     "python_implementation": "CPython",
-    "note": "Client-side wall-clock timings over the public internet from one residential connection; they include network latency, queueing and transfer, not only server time."
+    "note": "Client-side wall-clock timings over the public internet from a single client network connection; they include network latency, queueing and transfer, not only server time."
   },
   "skyquery_version": "0.1.0"
 }

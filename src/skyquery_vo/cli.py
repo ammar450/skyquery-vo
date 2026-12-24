@@ -84,7 +84,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.command == "resolve":
             print(json.dumps(client.resolve_target(args.name).to_dict(), indent=2))
         elif args.command == "adql":
-            _, _, q = client.build_query(
+            q = client.build_query(
                 args.target,
                 args.radius,
                 args.catalogue,
